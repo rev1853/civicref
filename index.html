@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f5">
+  <title>CivicRef · Ruang Referensi PPKn</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#cari" aria-label="CivicRef, cari referensi">
+        <span class="brand-mark icon" aria-hidden="true">account_balance</span>
+        <span><strong>CivicRef</strong><small>RUANG REFERENSI PPKn</small></span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="#cari" data-nav="cari" aria-current="page"><span class="icon" aria-hidden="true">search</span><span>Cari <span class="desktop-label">referensi</span></span></a>
+        <a href="#koleksi" data-nav="koleksi"><span class="icon" aria-hidden="true">bookmark</span><span>Koleksi</span><span class="nav-count" id="nav-count" hidden></span></a>
+        <a href="#templat" data-nav="templat"><span class="icon" aria-hidden="true">description</span><span>Templat <span class="desktop-label">tugas</span></span></a>
+        <a href="#konteks" data-nav="konteks"><span class="icon" aria-hidden="true">school</span><span>Konteks <span class="desktop-label">kuliah</span></span></a>
+      </nav>
+      <span class="demo-label"><span class="dot"></span> Mode prototipe</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="cari" data-page aria-labelledby="search-title">
+      <div class="page-intro">
+        <p class="eyebrow">Penelusuran akademik</p>
+        <h1 id="search-title" tabindex="-1">Telusuri referensi.</h1>
+        <p>Mulai dari pertanyaan tugas, lalu periksa sumber di balik ringkasannya.</p>
+      </div>
+      <div class="workspace">
+        <div>
+          <form class="panel search-panel" id="search-form">
+            <label for="query">Pertanyaan atau topik</label>
+            <div class="search-input">
+              <span class="icon" aria-hidden="true">search</span>
+              <input id="query" name="query" type="search" maxlength="250" placeholder="Bagaimana PPKn menghadapi era digital?" autocomplete="off">
+            </div>
+            <div class="search-controls">
+              <button class="button secondary mobile-filter" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters"><span class="icon" aria-hidden="true">tune</span> Filter <span class="filter-count" id="filter-count" hidden></span></button>
+              <div class="filters" id="filters">
+                <div>
+                  <label for="rank">Peringkat jurnal</label>
+                  <select id="rank" name="rank">
+                    <option value="">Semua SINTA</option><option value="1">SINTA 1</option><option value="2">SINTA 2</option>
+                    <option value="3">SINTA 3</option><option value="4">SINTA 4</option><option value="5">SINTA 5</option><option value="6">SINTA 6</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="year">Tahun terbit</label>
+                  <select id="year" name="year">
+                    <option value="">Semua tahun</option><option>2026</option><option>2025</option><option>2024</option>
+                  </select>
+                </div>
+              </div>
+              <button class="button secondary reset-filters" id="clear-filters" type="button">Hapus filter</button>
+              <button id="search-submit" class="button primary search-submit" type="submit"><span class="icon" aria-hidden="true">search</span><span>Cari artikel</span></button>
+            </div>
+            <div class="search-bottom">
+              <span>Coba topik</span>
+              <button type="button" class="chip" data-example="kewarganegaraan digital">Kewarganegaraan digital</button>
+              <button type="button" class="chip" data-example="Augmented reality">Augmented reality</button>
+            </div>
+          </form>
+
+          <div id="results" class="results" aria-busy="false">
+            <div id="result-heading" class="section-heading">
+              <div><h2>Artikel contoh</h2><p>Jelajahi artikel yang tersedia dalam prototipe.</p></div>
+              <span class="count" id="result-count">2 artikel</span>
+            </div>
+            <p id="search-feedback" class="sr-only" role="status"></p>
+            <div id="result-list"></div>
+          </div>
+        </div>
+
+        <aside class="side-rail" aria-label="Pengaturan ruang referensi">
+          <div class="panel context-card">
+            <div class="card-leading icon" aria-hidden="true">school</div>
+            <h2>Konteks mata kuliah</h2>
+            <p id="context-description">Simpan topik tugas dan arahan dosen. Topik membantu mengurutkan hasil pencarian.</p>
+            <div id="context-settings" hidden>
+              <label class="switch-label" for="use-context"><input id="use-context" type="checkbox" role="switch"> Gunakan saat mencari</label>
+            </div>
+            <a class="text-link" id="context-link" href="#konteks">Atur konteks <span class="icon" aria-hidden="true">arrow_forward</span></a>
+          </div>
+
+          <div class="panel demo-card">
+            <div class="aside-title"><span class="icon" aria-hidden="true">menu_book</span><h2>Tentang pencarian</h2></div>
+            <p>Penelusuran memakai dua artikel contoh. Ringkasan AI disimulasikan dan dapat diperiksa melalui kutipan abstrak.</p>
+            <button class="text-link" id="simulate-error" type="button">Uji pencarian terputus <span class="icon" aria-hidden="true">arrow_forward</span></button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="koleksi" data-page aria-labelledby="collection-title" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">Pustaka pribadi</p>
+        <h1 id="collection-title" tabindex="-1">Koleksi referensi.</h1>
+        <p>Buka kembali artikel yang Anda simpan dan salin sitasinya dalam format APA 7.</p>
+      </div>
+      <div id="library" class="content-column"></div>
+    </section>
+
+    <section id="templat" data-page aria-labelledby="templates-title" hidden>
+      <div id="template-picker">
+        <div class="page-intro">
+          <p class="eyebrow">Perangkat pembelajaran</p>
+          <h1 id="templates-title" tabindex="-1">Pilih kerangka tugas.</h1>
+          <p>Susun perangkat pembelajaran PPKn dan tinjau kata kerja operasional sebelum menyimpan.</p>
+        </div>
+        <div class="template-grid">
+          <article class="panel template-card">
+            <div class="card-leading icon" aria-hidden="true">description</div>
+            <h2>Alur Tujuan Pembelajaran</h2>
+            <p>Petakan capaian, rumuskan tujuan, dan tentukan bukti ketercapaiannya.</p>
+            <ul><li>Capaian pembelajaran</li><li>Tujuan dan urutan pembelajaran</li><li>Bukti ketercapaian</li></ul>
+            <a class="button primary" href="#templat/atp" id="open-atp">Mulai ATP <span class="icon" aria-hidden="true">arrow_forward</span></a>
+          </article>
+          <article class="panel template-card">
+            <div class="card-leading icon" aria-hidden="true">auto_stories</div>
+            <h2>Modul Ajar</h2>
+            <p>Rancang kegiatan di kelas dari profil siswa hingga asesmen dan refleksi.</p>
+            <ul><li>Identitas, profil, dan tujuan</li><li>Kegiatan pembelajaran</li><li>Asesmen dan refleksi</li></ul>
+            <a class="button secondary" href="#templat/modul" id="open-modul">Mulai Modul Ajar <span class="icon" aria-hidden="true">arrow_forward</span></a>
+          </article>
+        </div>
+      </div>
+      <div id="editor" hidden>
+        <div class="page-intro">
+          <a class="text-link back-link" href="#templat"><span class="icon" aria-hidden="true">arrow_back</span> Semua templat</a>
+          <h1 id="editor-title" tabindex="-1"></h1>
+          <p>Isi kerangka dan gunakan satu kata kerja operasional (KKO) per tujuan.</p>
+        </div>
+        <div class="workspace">
+          <form id="outline" class="panel form-panel">
+            <div id="outline-fields"></div>
+            <div class="form-actions">
+              <button class="button primary" type="submit"><span class="icon" aria-hidden="true">check_circle</span> Tinjau dan simpan</button>
+              <button class="button secondary" type="button" id="fill-example">Isi contoh</button>
+            </div>
+            <div id="outline-feedback" class="inline-feedback" tabindex="-1" hidden></div>
+          </form>
+          <aside class="side-rail" aria-label="Rujukan kerangka">
+            <div class="panel context-card">
+              <div class="card-leading icon" aria-hidden="true">bookmark</div>
+              <h2>Rujukan kerangka</h2>
+              <p id="reference-description">Simpan artikel ke koleksi untuk menggunakannya dalam kerangka ini.</p>
+              <label class="sr-only" for="outline-reference">Pilih rujukan</label>
+              <select id="outline-reference" hidden></select>
+              <a class="text-link" href="#koleksi">Buka koleksi <span class="icon" aria-hidden="true">arrow_forward</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="konteks" data-page aria-labelledby="context-title" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">Preferensi pencarian</p>
+        <h1 id="context-title" tabindex="-1">Konteks mata kuliah.</h1>
+        <p>Simpan konteks sekali untuk digunakan kembali pada pencarian berikutnya.</p>
+      </div>
+      <form id="profile" class="panel form-panel content-column">
+        <div class="field"><label for="course">Mata kuliah <span class="required">*</span></label><input id="course" required maxlength="120" placeholder="Pendidikan Kewarganegaraan"></div>
+        <div class="field"><label for="topic">Topik atau studi kasus <span class="required">*</span></label><textarea id="topic" required maxlength="600" rows="3" placeholder="Contoh: kewarganegaraan digital"></textarea></div>
+        <div class="field"><label for="instructions">Arahan dosen <span class="optional">Opsional</span></label><textarea id="instructions" maxlength="1000" rows="3" placeholder="Catat batasan tugas atau ketentuan sitasi"></textarea></div>
+        <div class="form-actions">
+          <button class="button primary" type="submit"><span class="icon" aria-hidden="true">check</span> Simpan dan gunakan</button>
+          <a class="button secondary" href="#cari" id="without-context">Cari tanpa konteks</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><strong>CivicRef</strong><span>Ruang referensi Pendidikan Pancasila dan Kewarganegaraan</span></div></footer>
+  <div id="toast" role="status" class="toast"></div>
+
+  <dialog id="article-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <p class="eyebrow" id="dialog-kicker"></p>
+        <form method="dialog"><button type="submit" class="icon-button" aria-label="Tutup panel" autofocus><span class="icon" aria-hidden="true">close</span></button></form>
+      </div>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <template id="article-template">
+    <article class="panel article-card">
+      <div class="article-top">
+        <div class="article-meta"><span class="rank"></span><span class="article-year"></span></div>
+        <button type="button" class="icon-button save-article"><span class="icon" aria-hidden="true">bookmark</span></button>
+      </div>
+      <h3 class="article-title"></h3>
+      <p class="article-source"></p>
+      <div class="article-details" hidden>
+        <p class="summary-label">Ringkasan AI · Simulasi</p>
+        <p class="article-summary"></p>
+      </div>
+      <div class="article-actions">
+        <button type="button" class="text-link open-evidence"><span class="icon" aria-hidden="true">menu_book</span> Periksa bukti</button>
+        <button type="button" class="text-link open-citation"><span class="icon" aria-hidden="true">format_quote</span> Sitasi APA 7</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
